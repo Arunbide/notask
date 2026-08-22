@@ -418,6 +418,7 @@ const PRIORITY_COLORS: Record<string, string> = {
 function TaskCard({ task, isDragging, onClick }: { task: Task; isDragging: boolean; onClick: () => void }) {
   const priority = getPriorityConfig(task.priority);
   const isOverdue = task.dueDate && new Date(task.dueDate) < new Date();
+  const isDone = task.status === "done";
 
   return (
     <div
@@ -433,7 +434,10 @@ function TaskCard({ task, isDragging, onClick }: { task: Task; isDragging: boole
         style={{ backgroundColor: PRIORITY_COLORS[task.priority] ?? "#94a3b8" }}
       />
 
-      <p className="text-[13px] font-medium text-foreground leading-snug line-clamp-2 mb-2">
+      <p className={cn(
+        "text-[13px] font-medium leading-snug line-clamp-2 mb-2",
+        isDone ? "text-muted-foreground line-through" : "text-foreground"
+      )}>
         {task.title}
       </p>
 
@@ -507,6 +511,7 @@ function ListView({ tasks, onTaskClick }: { tasks: Task[]; onTaskClick: (id: str
               tasks.map((task) => {
                 const status = getStatusConfig(task.status);
                 const priority = getPriorityConfig(task.priority);
+                const isDone = task.status === "done";
                 return (
                   <tr
                     key={task.id}
@@ -514,7 +519,10 @@ function ListView({ tasks, onTaskClick }: { tasks: Task[]; onTaskClick: (id: str
                     className="group border-b border-border hover:bg-accent cursor-pointer transition-colors last:border-0"
                   >
                     <td className="px-4 py-3">
-                      <div className="text-sm font-medium text-foreground transition-transform group-hover:translate-x-0.5">{task.title}</div>
+                      <div className={cn(
+                        "text-sm font-medium transition-transform group-hover:translate-x-0.5",
+                        isDone ? "text-muted-foreground line-through" : "text-foreground"
+                      )}>{task.title}</div>
                       {task.description && (
                         <div className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{task.description}</div>
                       )}

@@ -175,7 +175,7 @@ export function TaskDetailModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               onBlur={handleTitleBlur}
-            className="w-full text-[22px] font-bold text-foreground bg-transparent resize-none outline-none border-none p-0 mb-3 leading-snug placeholder:text-muted-foreground/50 transition-colors focus:text-foreground"
+              className={`w-full text-[22px] font-bold bg-transparent resize-none outline-none border-none p-0 mb-3 leading-snug placeholder:text-muted-foreground/50 transition-colors focus:text-foreground ${statusValue === "done" ? "text-muted-foreground line-through" : "text-foreground"}`}
               rows={2}
               placeholder="Task title"
             />
